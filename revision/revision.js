@@ -176,7 +176,13 @@
   $$(".examq").forEach(root => {
     const ms = root.querySelector(".ms"), max = +root.dataset.max, out = root.querySelector(".msscore");
     root.querySelector(".msbtn").addEventListener("click", e => { ms.hidden = !ms.hidden; e.target.textContent = ms.hidden ? "Reveal the mark scheme" : "Hide the mark scheme"; });
-    ms.addEventListener("change", () => { const n = $$("input:checked", ms).length; out.textContent = `Your mark: ${Math.min(n, max)} / ${max}` + (n > max ? " (maximum reached)" : ""); });
+    ms.addEventListener("change", () => {
+      const groups = $$(".msp", ms);
+      if (groups.length) {
+        let n = 0; groups.forEach(g => { const m = +g.dataset.max, c = $$("input:checked", g).length; n += Math.min(c, m); g.querySelector(".pscore").textContent = `${Math.min(c, m)} / ${m}`; });
+        out.textContent = `Your mark: ${n} / ${max}`; return;
+      }
+      const n = $$("input:checked", ms).length; out.textContent = `Your mark: ${Math.min(n, max)} / ${max}` + (n > max ? " (maximum reached)" : ""); });
   });
 
   /* ---------- .explore: step through, with optional hotspots ---------- */

@@ -124,7 +124,7 @@ function updateScore(){
 /* Exam-style questions */
 let pid = 0;
 $("#exam-list").innerHTML = TOPIC.exam.map((ex, ei) => {
-  const total = ex.parts.reduce((s, p) => s + p.marks, 0);
+  const total = ex.parts.reduce((s, p) => s + p.marks, 0) + (ex.quality ? 1 : 0);
   const table = ex.table ? `<div class="table-scroll"><table><tr>${ex.table.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${ex.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>` : "";
   return `<article class="card exam" data-level="${ex.level}">
     <div class="q-head"><h3>${ei + 1}. ${esc(ex.title)} ${tag(ex.level)}</h3><span class="marks">[${total} mark${total > 1 ? "s" : ""}]</span></div>
@@ -143,6 +143,7 @@ $("#exam-list").innerHTML = TOPIC.exam.map((ex, ei) => {
           ${p.mistakes && p.mistakes.length ? `<div class="block"><h4 class="warn">Common mistakes</h4><ul>${p.mistakes.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>` : ""}
         </div>
       </div>`; }).join("")}
+    ${ex.quality ? `<div class="qual"><div class="q-head"><p><b>Quality of the answer</b></p><span class="marks">[1]</span></div><p class="note">Award 1 mark if the whole answer is clearly organised, easy to follow and uses correct biological terms throughout.</p></div>` : ""}
   </article>`;
 }).join("");
 $("#exam-list").addEventListener("click", e => {
