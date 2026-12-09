@@ -139,7 +139,7 @@
   /* ---------- .mcqset ---------- */
   function renderMcq(root, qs, onDone){
     const L = "ABCDE";
-    root.innerHTML = qs.map((q, qi) => `<fieldset class="mq" data-i="${qi}"><legend>${qi + 1}. ${q.q}</legend><div class="opts">${q.o.map((o, oi) =>
+    root.innerHTML = qs.map((q, qi) => `<fieldset class="mq" data-i="${qi}"><legend>${qi + 1}. ${q.hl ? '<span class="hlb">HL</span> ' : ""}${q.q}</legend><div class="opts">${q.o.map((o, oi) =>
       `<button type="button" class="opt" data-o="${oi}"><span>${L[oi]}</span>${o}</button>`).join("")}</div><p class="ex" hidden></p></fieldset>`).join("");
     root.addEventListener("click", e => {
       const b = e.target.closest(".opt"); if (!b || b.disabled) return;
@@ -216,7 +216,8 @@
 
   /* ---------- .final: quiz that builds a revision list ---------- */
   $$(".final").forEach(root => {
-    const qs = (window.RQ || {})[root.dataset.set] || [], box = root.querySelector(".fq"), out = root.querySelector(".revlist");
+    const all = (window.RQ || {})[root.dataset.set] || [], out = root.querySelector(".revlist");
+    let box = root.querySelector(".fq"), qs = all, slOnly = false;
     const update = () => {
       const done = $$(".mq[data-right]", box);
       if (done.length < qs.length) { out.innerHTML = `<p class="small">${done.length} of ${qs.length} answered. Your revision list appears when you finish.</p>`; return; }
@@ -228,8 +229,16 @@
         const sec = document.getElementById(q.s), title = sec ? sec.querySelector("h2").textContent : q.s;
         return `<li><a href="#${q.s}">${esc(title)}</a></li>`; }).join("")}</ul>`;
     };
-    renderMcq(box, qs, update); update();
-    root.querySelector(".freset")?.addEventListener("click", () => { const fresh = box.cloneNode(false); box.replaceWith(fresh); renderMcq(fresh, qs, update); location.hash = "#" + root.id; });
+    const start = () => { qs = slOnly ? all.filter(q => !q.hl) : all; const fresh = box.cloneNode(false); box.replaceWith(fresh); box = fresh; renderMcq(box, qs, update); update(); };
+    if (all.some(q => q.hl) && !all.every(q => q.hl)) {
+      const sw = document.createElement("div"); sw.className = "levelsw"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Choose questions");
+      sw.innerHTML = '<button type="button" class="on" data-l="all" aria-pressed="true">SL + HL questions</button><button type="button" data-l="sl" aria-pressed="false">SL only</button>';
+      box.before(sw);
+      sw.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; slOnly = b.dataset.l === "sl";
+        $$("button", sw).forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); start(); });
+    }
+    start();
+    root.querySelector(".freset")?.addEventListener("click", () => { start(); location.hash = "#" + root.id; });
   });
 
   /* ---------- Video slot ---------- */

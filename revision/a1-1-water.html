@@ -6,7 +6,7 @@
 <title>A1.1 Water: full revision | AttwoodBiology</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="revision.css?v=1">
+<link rel="stylesheet" href="revision.css?v=2">
 <style>
 /* Page-specific diagram colours */
 .o{fill:#e0565e;stroke:#a32f37;stroke-width:2}.h{fill:light-dark(#f4f6f8,#d8dee4);stroke:#7a8794;stroke-width:2}
@@ -299,7 +299,7 @@
 <section class="card part"><h2>Part 3 (HL only): Water beyond Earth</h2><p>Where did Earth's water come from, why has it stayed, and why does liquid water matter in the search for life elsewhere?</p></section>
 
 <section class="card" id="origin">
-  <h2>12. The origin of Earth's water</h2>
+  <h2>12. The origin of Earth's water <span class="hlb">HL</span></h2>
   <div class="prose">
     <p>The early Earth was very hot, so it is unlikely that much water survived from when it formed. Water is thought to have an <b>extraplanetary origin</b>: it was delivered by water-rich <b>asteroids</b> (and possibly comets) that collided with the young Earth.</p>
     <p><b>Evidence:</b> the ratio of heavy hydrogen (deuterium) to ordinary hydrogen in some asteroids is very similar to the ratio in Earth's oceans. Most comets measured have a different ratio, which suggests asteroids delivered most of the water.</p>
@@ -321,7 +321,7 @@
 </section>
 
 <section class="card" id="habitable">
-  <h2>13. The habitable zone</h2>
+  <h2>13. The habitable zone <span class="hlb">HL</span></h2>
   <p class="lead">All known life depends on liquid water as the medium for metabolism, so the search for life beyond Earth focuses on places where liquid water could exist. Move the slider to change a planet's distance from a Sun-like star.</p>
   <div class="split">
     <svg class="dia" id="hzsvg" viewBox="0 0 640 260" role="img" aria-label="A star with the habitable zone shaded, and a planet you can move with the slider">
@@ -369,7 +369,7 @@
 
 <section class="card final" id="final" data-set="final">
   <h2>16. Final quiz</h2>
-  <p class="lead">Ten questions from across the topic. When you finish, you get a list of the sections to go back over.</p>
+  <p class="lead">Questions from across the topic. HL students should answer them all; SL students can choose <b>SL only</b>. When you finish, you get a list of the sections to go back over.</p>
   <div class="fq"></div>
   <div class="revlist" aria-live="polite"></div>
   <div class="acts"><button class="btn alt freset" type="button">Try the final quiz again</button><a class="btn alt" href="../a1-1-water.html" style="text-decoration:none;display:inline-flex;align-items:center">Back to the A1.1 topic page</a></div>
@@ -411,8 +411,8 @@ window.RQ = {
     {s:"transport", q:"How are fats transported in the blood?", o:["Dissolved in plasma","Bound to haemoglobin","Inside lipoproteins","As ions"], a:2, e:"Fats are insoluble, so they are packaged inside lipoproteins."},
     {s:"airwater", q:"Water conducts heat 24 times faster than air. What does this mean for a swimming mammal?", o:["It loses heat much faster than in air","It gains heat faster","It does not need insulation","Its body temperature rises"], a:0, e:"Faster conduction means faster heat loss to the cold water."},
     {s:"animals", q:"Which adaptation helps both the loon and the ringed seal?", o:["Blubber","Flight","A streamlined body","Air-filled bones"], a:2, e:"Water is viscous, so a streamlined shape reduces drag for both."},
-    {s:"origin", q:"What allowed Earth to keep its water?", o:["Its gravity and temperature range","Its magnetic poles only","Its large oceans","Its moon"], a:0, e:"Gravity holds water and atmosphere; temperatures allow water to stay liquid."},
-    {s:"habitable", q:"What is the habitable zone?", o:["The part of Earth with most species","The distances from a star where liquid water could exist on a planet","The layer of the atmosphere with ozone","The depth of ocean light can reach"], a:1, e:"Too close and water boils away; too far and it freezes."}
+    {s:"origin", hl:true, q:"What allowed Earth to keep its water?", o:["Its gravity and temperature range","Its magnetic poles only","Its large oceans","Its moon"], a:0, e:"Gravity holds water and atmosphere; temperatures allow water to stay liquid."},
+    {s:"habitable", hl:true, q:"What is the habitable zone?", o:["The part of Earth with most species","The distances from a star where liquid water could exist on a planet","The layer of the atmosphere with ozone","The depth of ocean light can reach"], a:1, e:"Too close and water boils away; too far and it freezes."}
   ]
 };
 </script>
@@ -439,6 +439,6 @@ window.RQ = {
   s.addEventListener("input", update); update();
 })();
 </script>
-<script src="revision.js?v=2"></script>
+<script src="revision.js?v=3"></script>
 </body>
 </html>
