@@ -89,9 +89,11 @@ const CHECKLIST = [
   "All sources are referenced, and I am under 3,000 words"
 ];
 
+/* Only show videos that have a YouTube ID */
+const SHOWN_VIDEOS = IA_VIDEOS.filter(v => v.youtubeId);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-document.getElementById("video-list").innerHTML = IA_VIDEOS.map((v, i) => `
+document.getElementById("video-list").innerHTML = SHOWN_VIDEOS.map((v, i) => `
   <article class="card video">
     <div class="frame">${v.youtubeId
       ? `<iframe src="https://www.youtube.com/embed/${esc(v.youtubeId)}?rel=0" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`

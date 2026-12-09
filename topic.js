@@ -33,6 +33,29 @@ if (TOPIC.hlOnly) {
   $("#btn-hl").onclick = () => setLevel("HL");
 }
 
+/* Only show videos and revision sheets that exist. Hide a section (and its menu link)
+   when it has nothing in it, then renumber the sections that are left. */
+TOPIC.videos = (TOPIC.videos || []).filter(v => v.youtubeId);
+TOPIC.sheets = (TOPIC.sheets || []).filter(s => s.file || s.url);
+function hideSection(id){
+  const sec = document.getElementById(id); if (sec) sec.hidden = true;
+  const link = document.querySelector(`nav.sections a[href="#${id}"]`); if (link) link.remove();
+}
+if (!TOPIC.videos.length) hideSection("videos");
+if (!TOPIC.sheets.length) hideSection("sheets");
+if (!TOPIC.videos.length && TOPIC.sheets.length) {
+  const intro = document.querySelector("#sheets .sec-head p");
+  if (intro) intro.textContent = "Print this and use it to revise this topic.";
+}
+(function renumber(){
+  let n = 0;
+  document.querySelectorAll("main > section").forEach(sec => {
+    if (sec.hidden) return;
+    const num = sec.querySelector(".sec-head .num");
+    if (num) num.textContent = String(++n).padStart(2, "0");
+  });
+})();
+
 /* Videos */
 const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 $("#video-list").innerHTML = TOPIC.videos.map(v => `
