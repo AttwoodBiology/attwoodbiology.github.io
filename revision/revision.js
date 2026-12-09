@@ -163,7 +163,7 @@
   $$(".calc").forEach(root => {
     const ans = parseFloat(root.dataset.ans), tol = parseFloat(root.dataset.tol || "0.02"), inp = root.querySelector("input"), fb = root.querySelector(".fb");
     root.querySelector(".ck").addEventListener("click", () => {
-      const v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ""));
+      const v = parseFloat(String(inp.value).replace(/[−–]/g, "-").replace(/[^0-9.\-]/g, ""));
       if (isNaN(v)) { fb.textContent = "Type a number first."; return; }
       const ok = Math.abs(v - ans) <= Math.abs(ans) * tol + 1e-9;
       inp.classList.toggle("ok", ok); inp.classList.toggle("no", !ok);
