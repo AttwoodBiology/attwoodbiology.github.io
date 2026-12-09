@@ -119,6 +119,6 @@ const u=()=>{const l=+L.value,c=+C.value,t=+T.value,f={Light:l,'CO₂':c,Tempera
 document.getElementById('lf-tv').textContent=t;document.getElementById('lf-rate').textContent=r;document.getElementById('lf-lim').textContent=k;document.getElementById('lf-bar').style.width=r+'%';
 document.getElementById('lf-msg').textContent=t>32&&k==='Temperature'?'Above the optimum, enzymes such as RuBisCO start to denature, so the rate falls.':'Increasing '+k.toLowerCase()+' would increase the rate. Increasing the other factors would not, until '+k.toLowerCase()+' is no longer limiting.';};
 [L,C,T].forEach(e=>e.addEventListener('input',u));u();})();</script>
-<script src="revision.js?v=1"></script>
+<script src="revision.js?v=2"></script>
 </body>
 </html>
