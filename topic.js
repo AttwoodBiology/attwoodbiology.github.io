@@ -167,10 +167,11 @@ $("#exam-list").addEventListener("change", e => {
 /* Revision sheets */
 $("#sheet-list").innerHTML = TOPIC.sheets.map(s => `
   <article class="card sheet" data-level="${s.level}">
-    <div class="icon">PDF</div>
+    <div class="icon">${s.url ? "WEB" : "PDF"}</div>
     <h3>${esc(s.title)} ${tag(s.level)}</h3>
     <p>${esc(s.desc)}</p>
-    ${s.file ? `<a class="btn" href="${esc(s.file)}" download>Download PDF</a>` : `<span class="btn" aria-disabled="true">Coming soon</span>`}
+    ${s.url ? `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">Open revision page</a>`
+      : s.file ? `<a class="btn" href="${esc(s.file)}" download>Download PDF</a>` : `<span class="btn" aria-disabled="true">Coming soon</span>`}
   </article>`).join("");
 
 setLevel(store.get("ibbio-level") === "SL" ? "SL" : "HL");
