@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C4.1 Populations and communities: full revision | AttwoodBiology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="revision.css?v=1">
+<script data-goatcounter="https://attwoodbiology.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style></style>
+</head>
+<body data-strand="C">
+<header class="top">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html">AttwoodBiology</a> · Theme C: Interaction and interdependence · <a href="../c4-1-populations-and-communities.html">C4.1 topic page</a></p>
+    <h1>C4.1 Populations and communities: full revision</h1>
+    <p class="sub"><span class="tag">Part 1</span>Estimating populations, carrying capacity and population growth. <span class="tag">Part 2</span>Relationships between species, mutualism and invasive species. <span class="tag">Part 3</span>Testing for competition, chi-squared, predator–prey cycles and control of populations. Finish with the final quiz to get your own revision list.</p>
+    <nav class="nav" aria-label="Sections"><a href="#watch">Watch</a><a href="#estimate">1 Estimating population size</a><a href="#sigmoid">2 The sigmoid growth curve</a><a href="#density">3 Density-dependent or…</a><a href="#relationships">4 Types of interspecific…</a><a href="#mutualism">5 Examples of mutualism</a><a href="#invasive">6 Invasive species</a><a href="#check1">7 Quick check</a><a href="#chisq">8 Testing for association: the…</a><a href="#testing">9 Testing for interspecific…</a><a href="#cycles">10 Predator–prey cycles</a><a href="#control">11 Top-down control, bottom-up…</a><a href="#exam1">12 Exam question</a><a href="#final">13 Final quiz</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="card vidcard" id="watch"><h2>Watch: Populations and communities</h2><p class="lead">Watch the video first, then work through the tasks below.</p><div class="vid" data-yt="fqOU0Fwzyi8"></div></section>
+<section class="card part"><h2>Part 1: Populations</h2><p>A population is a group of organisms of the same species living in the same area at the same time. A community is all the interacting populations in an area.</p></section>
+<section class="card" id="estimate">
+<h2>1. Estimating population size</h2>
+<p class="lead">It is usually impossible to count every individual, so we sample.</p>
+<div class="two"><div class="prose"><h3>Quadrats (for plants and slow-moving animals)</h3><p>Place quadrats randomly, count individuals in each, find the mean per quadrat and scale up to the whole area.</p></div>
+<div class="prose"><h3>Capture–mark–release–recapture (for mobile animals)</h3><p>Population = (M × N) ÷ R, where M = number marked in the first sample, N = total in the second sample, R = number of marked individuals recaptured.</p></div></div><div class="calc" data-ans="1400" data-tol="0.001"><p><b>Question 1.</b> A mean of 3.5 daisies is found in 1 m² quadrats. The field is 400 m². Estimate the daisy population.</p><div class="ans"><label>Answer <input inputmode="decimal" autocomplete="off"> daisies</label><button class="btn ck" type="button">Check</button><button class="btn alt wk" type="button">Show working</button><span class="res fb" aria-live="polite"></span></div><div class="work" hidden><p>3.5 × 400 = <b>1400</b></p></div></div><div class="calc" data-ans="200" data-tol="0.001"><p><b>Question 2.</b> 40 beetles are caught, marked and released. Later, 50 are caught and 10 of them are marked. Estimate the population.</p><div class="ans"><label>Answer <input inputmode="decimal" autocomplete="off"> beetles</label><button class="btn ck" type="button">Check</button><button class="btn alt wk" type="button">Show working</button><span class="res fb" aria-live="polite"></span></div><div class="work" hidden><p>(40 × 50) ÷ 10 = <b>200</b></p><p class='tip'>Assumptions: marks don't come off or harm the animals, marked animals mix fully with the population, and there are no births, deaths or migration between samples.</p></div></div>
+</section>
+<section class="card explore" id="sigmoid">
+<h2>2. The sigmoid growth curve</h2>
+<p class="lead">When a population colonises a new area, its growth often follows an S-shaped curve. Press the numbered spots in order.</p><div class="split"><svg class="dia" viewBox="0 0 620 320" role="img" aria-label="A sigmoid population growth curve with four numbered spots">
+<line x1="60" y1="280" x2="600" y2="280" stroke="currentColor"/><line x1="60" y1="280" x2="60" y2="20" stroke="currentColor"/>
+<line x1="60" y1="70" x2="600" y2="70" stroke="#888" stroke-dasharray="6 5"/><text x="596" y="62" text-anchor="end" font-size="13">carrying capacity (K)</text>
+<path d="M60,275 C110,274 140,270 170,258 C230,230 260,160 300,120 C340,85 380,74 440,71 C500,70 560,70 600,70" fill="none" stroke="var(--b)" stroke-width="4"/>
+<text x="330" y="310" text-anchor="middle" font-size="13">time</text><text x="28" y="150" font-size="13" transform="rotate(-90 28 150)" text-anchor="middle">population size</text>
+<g class="hs" data-step="1"><circle class="ring" cx="110" cy="250" r="18"/><circle class="b" cx="110" cy="250" r="18"/><text class="ht" x="110" y="255">1</text></g><g class="hs" data-step="2"><circle class="ring" cx="240" cy="170" r="18"/><circle class="b" cx="240" cy="170" r="18"/><text class="ht" x="240" y="175">2</text></g><g class="hs" data-step="3"><circle class="ring" cx="360" cy="110" r="18"/><circle class="b" cx="360" cy="110" r="18"/><text class="ht" x="360" y="115">3</text></g><g class="hs" data-step="4"><circle class="ring" cx="520" cy="100" r="18"/><circle class="b" cx="520" cy="100" r="18"/><text class="ht" x="520" y="105">4</text></g></svg><div><div class="tinfo" aria-live="polite"><p class="small count"></p><h3>Three phases of growth</h3><p>The shape depends on how resources and limiting factors change as the population grows. Press a numbered spot, or press Next.</p></div><div class="acts"><button class="btn alt prev" type="button" disabled>Previous</button><button class="btn next" type="button">Next</button></div></div></div><div class="step" data-t="Slow start"><p>At first there are few individuals to reproduce, so the population grows slowly.</p></div><div class="step" data-t="Exponential phase"><p>Resources are plentiful and there are few limiting factors, so the birth rate is much higher than the death rate. The population grows <b>exponentially</b>.</p></div><div class="step" data-t="Transitional phase"><p>As the population grows, <b>density-dependent</b> factors increase: more competition for food and space, more predation and more disease. The death rate rises, and growth slows.</p></div><div class="step" data-t="Plateau at carrying capacity"><p>Birth rate equals death rate, so the population stays roughly constant at the <b>carrying capacity (K)</b>: the maximum population size the environment can support.</p></div>
+</section>
+<section class="card" id="density">
+<h2>3. Density-dependent or density-independent?</h2>
+<p class="lead"><b>Density-dependent</b> factors have a bigger effect when the population is larger. They give negative feedback and keep populations near carrying capacity. Sort each factor.</p><div class="sorter" data-cats="Density-dependent|Density-independent"><ul class="items" hidden><li data-c="Density-dependent">Competition for food</li><li data-c="Density-dependent">Predation</li><li data-c="Density-dependent">Infectious disease</li><li data-c="Density-dependent">Competition for nesting sites</li><li data-c="Density-independent">A flood</li><li data-c="Density-independent">A very cold winter</li><li data-c="Density-independent">A forest fire</li></ul><div class="acts"><button class="btn chk" type="button">Check</button><button class="btn alt show" type="button">Show answers</button><button class="btn alt rst" type="button">Reset</button><span class="res" aria-live="polite"></span></div></div>
+</section>
+<section class="card part"><h2>Part 2: Interactions between species</h2><p>Intraspecific relationships are between members of the same species; interspecific relationships are between different species.</p></section>
+<section class="card" id="relationships">
+<h2>4. Types of interspecific relationship</h2>
+<p class="lead">Sort each example.</p><div class="sorter" data-cats="Herbivory|Predation|Interspecific competition|Mutualism|Parasitism|Pathogenicity"><ul class="items" hidden><li data-c="Herbivory">A deer eating leaves</li><li data-c="Predation">A lion hunting a zebra</li><li data-c="Interspecific competition">Red and grey squirrels feeding on the same nuts</li><li data-c="Mutualism">Clownfish and sea anemone protecting each other</li><li data-c="Parasitism">A tick feeding on a dog's blood</li><li data-c="Pathogenicity">The bacterium that causes tuberculosis infecting a human</li></ul><div class="acts"><button class="btn chk" type="button">Check</button><button class="btn alt show" type="button">Show answers</button><button class="btn alt rst" type="button">Reset</button><span class="res" aria-live="polite"></span></div></div>
+</section>
+<section class="card" id="mutualism">
+<h2>5. Examples of mutualism</h2>
+<p class="lead">In mutualism, both species benefit. Drag what each partner gains into the table.</p><div class="dnd"><div class="bank"></div><table class="stack"><thead><tr><th>Partnership</th><th>What the first gains</th><th>What the second gains</th></tr></thead><tbody><tr><td>Legume plants and <i>Rhizobium</i> bacteria in root nodules</td><td><span class="slot" tabindex="0" data-a="Nitrogen compounds"></span></td><td><span class="slot" tabindex="0" data-a="Sugars and shelter"></span></td></tr><tr><td>Plants and mycorrhizal fungi</td><td><span class="slot" tabindex="0" data-a="Minerals such as phosphate"></span></td><td><span class="slot" tabindex="0" data-a="Carbon compounds from photosynthesis"></span></td></tr><tr><td>Coral polyps and zooxanthellae</td><td><span class="slot" tabindex="0" data-a="Products of photosynthesis"></span></td><td><span class="slot" tabindex="0" data-a="Protection and CO₂"></span></td></tr></tbody></table><div class="acts"><button class="btn chk" type="button">Check</button><button class="btn alt show" type="button">Show answers</button><button class="btn alt rst" type="button">Reset</button><span class="res" aria-live="polite"></span></div></div>
+</section>
+<section class="card" id="invasive">
+<h2>6. Invasive species</h2>
+<div class="prose">
+<p>An <b>endemic</b> species is found naturally only in one area. An <b>invasive</b> species is one that has been introduced to an area by humans and spreads rapidly, harming endemic species.</p>
+<p>Invasive species often succeed because they have <b>no natural predators or diseases</b> in the new area. They can outcompete endemic species for resources, prey on them, or bring new diseases.</p>
+<p><b>Example:</b> cane toads were introduced to Australia in 1935 to control beetles on sugar cane. They spread across northern Australia, and native predators that eat them are poisoned by their toxins.</p></div>
+</section>
+<section class="card" id="check1">
+<h2>7. Quick check</h2>
+<p class="lead">Choose one answer for each question. The explanation appears once you answer.</p><div class="mcqset" data-set="check1"></div><div class="acts"><span class="res mscore" aria-live="polite"></span><button class="btn alt mreset" type="button">Try again</button></div>
+</section>
+<section class="card part"><h2>Part 3: Competition, association and control</h2><p>How do we know whether species compete, and what controls population size?</p></section>
+<section class="card" id="chisq">
+<h2>8. Testing for association: the chi-squared test</h2>
+
+<p class="lead">Ecologists recorded whether two plant species, A and B, were present in 100 random quadrats. Are the species associated? Use a chi-squared test.</p>
+<div class="scroll"><table><thead><tr><th>Observed</th><th>B present</th><th>B absent</th><th>Total</th></tr></thead><tbody>
+<tr><td><b>A present</b></td><td>30</td><td>20</td><td>50</td></tr><tr><td><b>A absent</b></td><td>10</td><td>40</td><td>50</td></tr>
+<tr><td><b>Total</b></td><td>40</td><td>60</td><td>100</td></tr></tbody></table></div>
+<p class="small"><b>H₀ (null hypothesis):</b> there is no association between A and B; they are distributed independently.</p>
+<div class="calc" data-ans="20" data-tol="0.001"><p><b>Step 1.</b> Expected value = (row total × column total) ÷ grand total. Calculate the expected number of quadrats with both A and B.</p>
+<div class="ans"><label>Answer <input inputmode="decimal" autocomplete="off"></label><button class="btn ck" type="button">Check</button><button class="btn alt wk" type="button">Show working</button><span class="res fb" aria-live="polite"></span></div>
+<div class="work" hidden><p>(50 × 40) ÷ 100 = <b>20</b>. The other expected values are 30 (A only), 20 (B only) and 30 (neither).</p></div></div>
+<div class="calc" data-ans="16.67" data-tol="0.01"><p><b>Step 2.</b> χ² = Σ (O − E)² ÷ E. Calculate χ² to 2 decimal places.</p>
+<div class="ans"><label>Answer <input inputmode="decimal" autocomplete="off"></label><button class="btn ck" type="button">Check</button><button class="btn alt wk" type="button">Show working</button><span class="res fb" aria-live="polite"></span></div>
+<div class="work" hidden><p>(30−20)²/20 + (20−30)²/30 + (10−20)²/20 + (40−30)²/30</p><p>= 5 + 3.33 + 5 + 3.33 = <b>16.67</b></p></div></div>
+<details><summary>Step 3: what is the conclusion?</summary><p>Degrees of freedom = (rows − 1) × (columns − 1) = 1. The critical value at p = 0.05 is <b>3.84</b>. 16.67 > 3.84, so we <b>reject H₀</b>: there is a significant association. A and B are found together more often than expected (a positive association), perhaps because they need similar conditions. A negative association could suggest competition.</p></details>
+</section>
+<section class="card" id="testing">
+<h2>9. Testing for interspecific competition</h2>
+<div class="prose">
+<p>Competition can be investigated by:</p>
+<ul><li><b>Laboratory experiments:</b> growing species alone and together, as Gause did with <i>Paramecium</i>.</li><li><b>Field observations:</b> looking for negative associations between species, for example with a chi-squared test.</li><li><b>Removal experiments:</b> removing one species from an area and seeing whether the other increases (as with barnacles on rocky shores).</li></ul>
+<p>Observational evidence on its own shows correlation, not cause, so experiments are stronger evidence.</p></div>
+</section>
+<section class="card" id="cycles">
+<h2>10. Predator–prey cycles</h2>
+<svg class="dia" viewBox="0 0 620 260" role="img" aria-label="Predator and prey population cycles over time">
+<line x1="50" y1="230" x2="600" y2="230" stroke="currentColor"/><line x1="50" y1="230" x2="50" y2="20" stroke="currentColor"/>
+<path d="M50,150 C90,40 130,40 170,150 S250,260 290,150 S370,40 410,150 S490,260 530,150 S590,60 600,80" fill="none" stroke="#2a7a45" stroke-width="3"/>
+<path d="M50,200 C110,200 130,110 190,110 S270,200 310,200 S370,110 430,110 S510,200 550,200 S590,150 600,140" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="470" y="30" font-size="13" style="fill:#2a7a45">prey (e.g. snowshoe hare)</text><text x="470" y="50" font-size="13" style="fill:#c0392b">predator (e.g. lynx)</text>
+<text x="325" y="252" text-anchor="middle" font-size="13">time</text></svg>
+<div class="prose"><p>Prey numbers rise when there are few predators. With more food, predators then increase. More predators eat more prey, so prey numbers fall. With less food, predator numbers fall, and the cycle repeats. The predator peak <b>lags behind</b> the prey peak. This is an example of <b>top-down control</b>.</p></div>
+</section>
+<section class="card" id="control">
+<h2>11. Top-down control, bottom-up control, or chemical competition?</h2>
+<p class="lead">Sort each example.</p><div class="sorter" data-cats="Top-down control|Bottom-up control|Allelopathy or antibiotic secretion"><ul class="items" hidden><li data-c="Top-down control">Wolves limit the number of elk</li><li data-c="Top-down control">Sea otters keep sea urchin numbers low</li><li data-c="Bottom-up control">Plant growth is limited by nitrogen in the soil</li><li data-c="Bottom-up control">Fewer plants mean fewer herbivores</li><li data-c="Allelopathy or antibiotic secretion">Black walnut trees release juglone, which inhibits nearby plants</li><li data-c="Allelopathy or antibiotic secretion"><i>Penicillium</i> fungi secrete penicillin, killing nearby bacteria</li></ul><div class="acts"><button class="btn chk" type="button">Check</button><button class="btn alt show" type="button">Show answers</button><button class="btn alt rst" type="button">Reset</button><span class="res" aria-live="polite"></span></div></div>
+</section>
+<section class="card examq" id="exam1" data-max="6">
+<h2>12. Exam-style question</h2>
+<div class="eqq"><p><b>Explain the shape of a sigmoid population growth curve.</b> <span style="float:right">[6 marks]</span></p></div><label class="small" for="exam1-ta">Write your answer here, then reveal the mark scheme and mark your own work.</label><textarea class="examta" id="exam1-ta" placeholder=""></textarea><div class="acts"><button class="btn msbtn" type="button">Reveal the mark scheme</button></div><div class="ms" hidden><h3>Mark scheme: 1 mark for each point, up to a maximum of 6</h3><label><input type="checkbox"><span>Initial slow growth / lag: few individuals reproducing.</span></label><label><input type="checkbox"><span>Exponential growth: plentiful resources, few limiting factors.</span></label><label><input type="checkbox"><span>Birth rate much higher than death rate.</span></label><label><input type="checkbox"><span>Transitional phase: limiting factors increase / growth slows.</span></label><label><input type="checkbox"><span>Density-dependent factors: competition, predation, disease.</span></label><label><input type="checkbox"><span>Plateau: birth rate equals death rate.</span></label><label><input type="checkbox"><span>Population at carrying capacity.</span></label><p class="res msscore" aria-live="polite">Your mark: 0 / 6</p></div>
+</section>
+<section class="card final" id="final" data-set="final">
+<h2>13. Final quiz</h2>
+<p class="lead">10 questions from across the topic. When you finish, you get a list of the sections to go back over.</p><div class="fq"></div><div class="revlist" aria-live="polite"></div><div class="acts"><button class="btn alt freset" type="button">Try the final quiz again</button><a class="btn alt" href="../c4-1-populations-and-communities.html" style="text-decoration:none;display:inline-flex;align-items:center">Back to the C4.1 topic page</a></div>
+</section>
+</main>
+<footer><div class="wrap"><b>AttwoodBiology</b> · C4.1 Populations and communities full revision.<p class="disclaimer">This work has been developed independently from and is not endorsed by the International Baccalaureate (IB).</p></div></footer>
+<script>window.RQ = {"check1": [{"q": "What is carrying capacity?", "o": ["The maximum growth rate", "The maximum population size an environment can support", "The number of predators", "The birth rate"], "a": 1, "e": "Set by limiting resources."}, {"q": "Which is a density-dependent factor?", "o": ["Drought", "Disease", "Earthquake", "Frost"], "a": 1, "e": "Disease spreads more easily in dense populations."}, {"q": "In mutualism…", "o": ["one species benefits and one is harmed", "both species benefit", "neither benefits", "one benefits and one is unaffected"], "a": 1, "e": "Example: <i>Rhizobium</i> and legumes."}, {"q": "Why do invasive species often spread quickly?", "o": ["They are always larger", "They have no natural predators or diseases in the new area", "They photosynthesise faster", "They are endemic"], "a": 1, "e": "Nothing controls their numbers."}], "final": [{"s": "estimate", "q": "30 snails are marked. Later 60 are caught, 6 marked. What is the population?", "o": ["180", "300", "360", "600"], "a": 1, "e": "(30 × 60) ÷ 6 = 300."}, {"s": "sigmoid", "q": "In the exponential phase…", "o": ["death rate exceeds birth rate", "resources are plentiful", "the population is at carrying capacity", "competition is high"], "a": 1, "e": "Few limiting factors."}, {"s": "density", "q": "Which is density-independent?", "o": ["Competition", "Predation", "A flood", "Disease"], "a": 2, "e": "It affects the population regardless of size."}, {"s": "relationships", "q": "A tick feeding on a dog is…", "o": ["mutualism", "parasitism", "predation", "competition"], "a": 1, "e": "The tick benefits; the dog is harmed."}, {"s": "mutualism", "q": "What do <i>Rhizobium</i> bacteria give legumes?", "o": ["Sugar", "Nitrogen compounds", "Water", "Light"], "a": 1, "e": "They fix nitrogen."}, {"s": "invasive", "q": "An endemic species is one that is…", "o": ["introduced by humans", "found naturally only in one area", "extinct", "a predator"], "a": 1, "e": "Invasive species threaten endemic ones."}, {"s": "chisq", "q": "χ² is greater than the critical value. What do you conclude?", "o": ["Accept the null hypothesis", "Reject the null hypothesis: significant association", "The data are wrong", "There is no association"], "a": 1, "e": "The difference is unlikely to be due to chance."}, {"s": "testing", "q": "Which gives the strongest evidence of competition?", "o": ["Observing two species together once", "A removal experiment", "Counting one species", "Looking at photographs"], "a": 1, "e": "It tests cause and effect."}, {"s": "cycles", "q": "Why does the predator peak come after the prey peak?", "o": ["Predators breed faster", "Predators increase in response to more food", "Prey eat predators", "They are random"], "a": 1, "e": "There is a time lag."}, {"s": "control", "q": "Allelopathy is…", "o": ["a predator controlling prey", "plants releasing chemicals that inhibit other plants", "a type of mutualism", "bottom-up control"], "a": 1, "e": "Example: black walnut."}]};</script>
+
+<script src="revision.js?v=1"></script>
+</body>
+</html>
