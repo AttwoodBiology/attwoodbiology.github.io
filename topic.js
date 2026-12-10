@@ -47,6 +47,16 @@ if (!TOPIC.videos.length && TOPIC.sheets.length) {
   const intro = document.querySelector("#sheets .sec-head p");
   if (intro) intro.textContent = "Print this and use it to revise this topic.";
 }
+/* "What do I need to work on?" section, added to every topic page */
+(function(){
+  const main = document.querySelector("main"); if (!main || document.getElementById("work-on")) return;
+  const sec = document.createElement("section"); sec.id = "work-on";
+  sec.innerHTML = `<div class="sec-head"><h2><span class="num">00</span>What do I need to work on?</h2><p>Get a revision list based on your answers on this page so far. Press the button again any time to update it.</p></div>
+    <div class="card workon"><button type="button" class="btn" id="workon-btn">What do I need to work on?</button><div id="workon-out" aria-live="polite"></div></div>`;
+  main.appendChild(sec);
+  const nav = document.querySelector("nav.sections .wrap"), chip = document.getElementById("score-chip");
+  if (nav) { const a = document.createElement("a"); a.href = "#work-on"; a.textContent = "What to work on"; nav.insertBefore(a, chip); }
+})();
 (function renumber(){
   let n = 0;
   document.querySelectorAll("main > section").forEach(sec => {
@@ -458,6 +468,72 @@ renderMCQ();
     const dot = (v, cls, name) => v === null ? "" : `<span class="pdot ${cls} ${st(v)}" title="${name}: ${word(v)}"></span>`;
     return dot(p.terms, "k", "Key terms") + dot(p.mcq, "m", "Multiple choice") + dot(p.exam, "e", "Exam questions") + dot(p.check, "c", "Checklist");
   }
+
+  /* Build the "What do I need to work on?" list from this page's saved answers */
+  function workOn(){
+    const out = document.getElementById("workon-out"); if (!out) return;
+    const cut = (t, n = 110) => { t = String(t).replace(/<[^>]+>/g, ""); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t; };
+    const lvl = l => l === "AHL" ? ' <span class="tag ahl">AHL</span>' : "";
+    const groups = [];
+    let started = 0;
+
+    // Checklist
+    const vis = items.map((c, i) => ({c, i})).filter(x => inLevel(x.c.level));
+    const notYet = vis.filter(x => ck[x.i] === "r"), nearly = vis.filter(x => ck[x.i] === "a"), unrated = vis.filter(x => !ck[x.i]);
+    started += vis.length - unrated.length;
+    if (notYet.length) groups.push(["Checklist: not yet confident", "r", notYet.map(x => `<li><a href="#checklist">${esc(x.c.text)}</a>${lvl(x.c.level)}</li>`)]);
+    if (nearly.length) groups.push(["Checklist: nearly there", "a", nearly.map(x => `<li><a href="#checklist">${esc(x.c.text)}</a>${lvl(x.c.level)}</li>`)]);
+
+    // Multiple choice
+    const answers = get(KEY + "-mcq") || {};
+    const pool = TOPIC.mcq.map((q, i) => ({q, i})).filter(x => inLevel(x.q.level));
+    const done = pool.filter(x => x.i in answers), wrong = done.filter(x => answers[x.i] !== x.q.answer);
+    started += done.length;
+    if (wrong.length) groups.push(["Quick check questions you got wrong", "r", wrong.map(x => `<li><a href="#mcq-${x.i}">Question ${x.i + 1}:</a> ${esc(cut(x.q.stem))}${lvl(x.q.level)}</li>`)]);
+
+    // Exam questions (self-marked)
+    const seen = get(KEY + "-exam") || {}, typed = get(KEY + "-exam-text") || {}, ticks = get(KEY + "-exam-ticks") || {};
+    const weak = [], unmarked = [];
+    document.querySelectorAll("#exam-list .exam").forEach((art, ei) => {
+      const ex = TOPIC.exam[ei]; if (!inLevel(ex.level)) return;
+      art.querySelectorAll(".part").forEach((p, k) => {
+        const tried = seen[p.id] || (typed[p.id] || "").trim(); if (!tried) return;
+        started++;
+        const max = +p.dataset.max, got = Math.min((ticks[p.id] || []).length, max);
+        const label = `<a href="#${p.id}">Question ${ei + 1}${ex.parts.length > 1 ? " part " + (k + 1) : ""}:</a> ${esc(cut(ex.parts[k].prompt))}${lvl(ex.level)}`;
+        if (!seen[p.id] || !(ticks[p.id] || []).length) unmarked.push(`<li>${label}</li>`);
+        else if (got < max / 2) weak.push(`<li>${label} <b class="wo-score">${got} / ${max}</b></li>`);
+      });
+    });
+    if (weak.length) groups.push(["Exam questions where you scored less than half", "r", weak]);
+    if (unmarked.length) groups.push(["Exam answers you haven't marked yet: reveal the mark scheme and tick the points you made", "a", unmarked]);
+
+    // Key terms
+    const termsTodo = [];
+    if (TOPIC.terms && TOPIC.terms.length && !get(KEY + "-terms-sl")) termsTodo.push('<li><a href="#key-terms">Match all the key terms correctly</a></li>');
+    if (!slOnly() && TOPIC.termsHL && TOPIC.termsHL.length && !get(KEY + "-terms-hl")) termsTodo.push('<li><a href="#key-terms">Match all the HL key terms correctly</a> <span class="tag ahl">AHL</span></li>');
+
+    // Not tried yet
+    const todo = [];
+    const mcqLeft = pool.length - done.length;
+    if (mcqLeft) todo.push(`<li><a href="#quick-check">${mcqLeft} quick check question${mcqLeft > 1 ? "s" : ""} not answered yet</a></li>`);
+    const exLeft = [...document.querySelectorAll("#exam-list .part")].filter(p => inLevel(p.closest(".exam").dataset.level) && !(seen[p.id] || (typed[p.id] || "").trim())).length;
+    if (exLeft) todo.push(`<li><a href="#exam">${exLeft} exam question part${exLeft > 1 ? "s" : ""} not attempted yet</a></li>`);
+    if (unrated.length) todo.push(`<li><a href="#checklist">${unrated.length} checklist statement${unrated.length > 1 ? "s" : ""} not rated yet</a></li>`);
+    todo.push(...termsTodo);
+
+    const rev = (TOPIC.sheets || []).find(x => x.url && /^revision\//.test(x.url));
+    const revLink = rev ? `<p class="wo-next">For more practice, work through the <a href="${esc(rev.url)}" target="_blank" rel="noopener">full revision page for this topic</a>.</p>` : "";
+    const level = slOnly() ? "SL" : "HL";
+    if (!started) { out.innerHTML = `<p class="wo-intro">You haven't answered anything on this page yet. Try the quick check, the exam questions and the checklist first, then press the button again.</p>${revLink}`; return; }
+    const g = groups.map(([h, c, li]) => `<div class="wo-group wo-${c}"><h3>${h}</h3><ul>${li.join("")}</ul></div>`).join("");
+    const t = todo.length ? `<div class="wo-group wo-n"><h3>Not tried yet</h3><ul>${todo.join("")}</ul></div>` : "";
+    const head = groups.length ? `<p class="wo-intro">Based on your answers so far (${level} level), focus on these, starting at the top:</p>`
+      : `<p class="wo-intro"><b>Great work:</b> nothing on this page needs going over based on your answers so far (${level} level).</p>`;
+    out.innerHTML = head + g + t + revLink + `<p class="note">Updated ${new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})}. Your answers are saved on this device only.</p>`;
+  }
+  const woBtn = document.getElementById("workon-btn");
+  if (woBtn) woBtn.addEventListener("click", workOn);
 
   window.ibbioSaveProgress();
 })();

@@ -247,6 +247,77 @@
     root.querySelector(".freset")?.addEventListener("click", () => { start(); location.hash = "#" + root.id; });
   });
 
+
+  /* ---------- "What do I need to work on?" ---------- */
+  // Remember each activity's last result, so later changes on screen don't hide it
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".chk, .show, .ck, .msbtn"); if (!b) return;
+    const root = b.closest(".dnd, .sorter, .fillblk, .orderer, .calc, .examq"); if (!root) return;
+    if (b.classList.contains("msbtn")) { root.dataset.opened = "1"; return; }
+    if (b.classList.contains("show")) { if (root.dataset.result !== "ok") root.dataset.result = "shown"; return; }
+    setTimeout(() => {
+      const t = (root.querySelector(".res, .fb") || {}).textContent || "";
+      if (root.classList.contains("calc")) { if (/Correct/.test(t)) root.dataset.result = "ok"; else if (/Not quite/.test(t)) root.dataset.result = "bad"; return; }
+      root.dataset.result = /^All/.test(t) ? "ok" : "bad";
+    }, 0);
+  });
+  (function(){
+    const main = document.querySelector("main"); if (!main) return;
+    const sec = document.createElement("section"); sec.className = "card"; sec.id = "workon";
+    sec.innerHTML = `<h2>What do I need to work on?</h2><p class="lead">Get a revision list based on your answers on this page so far. Press the button again any time to update it. (Answers on this page are not saved if you close it.)</p>
+      <div class="acts"><button type="button" class="btn" id="workon-btn">What do I need to work on?</button></div><div id="workon-out" aria-live="polite"></div>`;
+    main.appendChild(sec);
+    const nav = document.querySelector("nav.nav"); if (nav) { const a = document.createElement("a"); a.href = "#workon"; a.textContent = "What to work on"; nav.appendChild(a); }
+    const title = s => s.querySelector("h2").textContent.replace(/\s*HL\s*$/, "").trim();
+    sec.querySelector("#workon-btn").addEventListener("click", () => {
+      const out = document.getElementById("workon-out");
+      const slOnly = !!document.querySelector('.levelsw button.on[data-l="sl"]');
+      let inHL = false;
+      const rows = [];
+      $$("main > section").forEach(s => {
+        if (s.classList.contains("part")) { inHL = /HL/.test(s.querySelector("h2").textContent); return; }
+        if (!s.id || ["watch", "final", "workon"].includes(s.id) || s.classList.contains("vidcard")) return;
+        const hl = inHL || !!s.querySelector("h2 .hlb");
+        if (slOnly && hl) return;
+        const r = {s, hl, bad: [], ok: 0, todo: 0, unmarked: 0};
+        $$(".dnd, .sorter, .fillblk, .orderer, .calc", s).forEach(a => {
+          const v = a.dataset.result;
+          if (v === "ok") r.ok++; else if (v === "bad") r.bad.push(a.classList.contains("calc") ? "a calculation was wrong" : "you made mistakes");
+          else if (v === "shown") r.bad.push("you looked at the answers"); else r.todo++;
+        });
+        $$(".mcqset", s).forEach(m => {
+          const done = $$(".mq[data-right]", m), w = done.filter(f => f.dataset.right === "0").length;
+          if (w) r.bad.push(`${w} quiz question${w > 1 ? "s" : ""} wrong`); else if (done.length) r.ok++; else r.todo++;
+        });
+        if (s.classList.contains("examq")) {
+          const typed = $$("textarea", s).some(t => t.value.trim());
+          if (s.dataset.opened) {
+            const m = (s.querySelector(".msscore").textContent.match(/(\d+)\s*\/\s*(\d+)/) || []);
+            const n = +m[1], max = +m[2];
+            if (!n && !typed) r.todo++;
+            else if (!n) r.unmarked++;
+            else if (n < max / 2) r.bad.push(`you scored ${n} / ${max}`); else r.ok++;
+          } else if (typed) r.unmarked++; else r.todo++;
+        }
+        if (r.bad.length || r.ok || r.todo || r.unmarked) rows.push(r);
+      });
+      // Final quiz mistakes point back to sections
+      const fq = $$("#final .mq[data-right='0']"), fin = (window.RQ || {}).final || [];
+      const qs = slOnly ? fin.filter(q => !q.hl) : fin;
+      fq.forEach(f => { const q = qs[+f.dataset.i]; if (!q) return; const r = rows.find(x => x.s.id === q.s); if (r) r.bad.push("final quiz question wrong"); });
+      const link = r => `<a href="#${r.s.id}">${esc(title(r.s))}</a>${r.hl ? ' <span class="hlb">HL</span>' : ""}`;
+      const bad = rows.filter(r => r.bad.length), unm = rows.filter(r => !r.bad.length && r.unmarked), todo = rows.filter(r => !r.bad.length && !r.unmarked && !r.ok && r.todo);
+      const good = rows.filter(r => !r.bad.length && !r.unmarked && r.ok).length;
+      if (!rows.some(r => r.bad.length || r.ok || r.unmarked)) { out.innerHTML = `<p>You haven't checked any answers on this page yet. Work through the activities, pressing <b>Check</b> as you go, then press the button again.</p>`; return; }
+      let h = bad.length ? `<p>Based on your answers so far${slOnly ? " (SL only)" : ""}, go back over these sections, starting at the top:</p>` : `<p><b>Great work:</b> nothing you've tried so far needs going over${slOnly ? " (SL only)" : ""}.</p>`;
+      if (bad.length) h += `<div class="wo-group wo-r"><h3>Go back over</h3><ul>${bad.map(r => `<li>${link(r)}: ${[...new Set(r.bad)].join("; ")}</li>`).join("")}</ul></div>`;
+      if (unm.length) h += `<div class="wo-group wo-a"><h3>Mark your answers: reveal the mark scheme and tick the points you made</h3><ul>${unm.map(r => `<li>${link(r)}</li>`).join("")}</ul></div>`;
+      if (todo.length) h += `<div class="wo-group wo-n"><h3>Not tried yet</h3><ul>${todo.map(r => `<li>${link(r)}</li>`).join("")}</ul></div>`;
+      h += `<p class="small">${good} section${good === 1 ? "" : "s"} done well so far.${!document.querySelector("#final .mq[data-right]") ? " Try the final quiz too: it adds to this list." : ""}</p>`;
+      out.innerHTML = h;
+    });
+  })();
+
   /* ---------- Video slot ---------- */
   $$(".vid[data-yt]").forEach(v => { if (!v.dataset.yt) return; v.classList.add("on");
     v.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(v.dataset.yt)}?rel=0" title="Video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`; });
